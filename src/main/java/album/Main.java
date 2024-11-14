@@ -22,7 +22,7 @@ public class Main extends Application {
 
         Scene scene = new Scene(root, 800, 600);
         primaryStage.setScene(scene);
-        primaryStage.setTitle("JavaFX Bootstrap Project using FXML");
+        primaryStage.setTitle("Album Photo");
         primaryStage.show();
     }
 
