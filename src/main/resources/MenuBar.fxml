@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="album.controleur.MenuControleur">
+    <top>
+        <MenuBar prefHeight="400.0" prefWidth="600.0" >
+           <menus>
+              <Menu mnemonicParsing="false" text="Album">
+                <items>
+                  <MenuItem mnemonicParsing="false" onAction="#showInputField" text="Nouveau" />
+                    <MenuItem mnemonicParsing="false" onAction="#save" text="Sauvegarde" />
+                    <MenuItem mnemonicParsing="false" onAction="#exit" text="Exit" />
+                </items>
+              </Menu>
+           </menus>
+        </MenuBar>
+    </top>
+    <center>
+        <!-- Conteneur pour la saisie, caché par défaut -->
+        <VBox fx:id="inputContainer" visible="false" spacing="10" alignment="CENTER">
+            <TextField fx:id="numberInput" promptText="Nombre de pages du nouvel album" />
+            <Button text="Valider" onAction="#handleButtonAction" />
+        </VBox>
+    </center>
+</BorderPane>
