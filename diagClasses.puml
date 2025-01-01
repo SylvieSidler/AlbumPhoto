@@ -7,18 +7,19 @@ package album {
             + void notifierObservateurs()
         }
     }
-
     package vues {
         interface Observateur {
             + void reagir()
         }
     }
+
     package controleur {
         class MenuControleur {
             + void newAlbum(int nbPages)
             + void save()
         }
     }
+
 
     modele.SujetObserve "1" -- "*" vues.Observateur
 
