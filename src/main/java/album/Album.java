@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 public class Album {
     private String name;
-    private ArrayList<Page> pages;
+    private final ArrayList<Page> pages;
     private int currentPage;
     private int totalPages;
 
@@ -63,10 +63,22 @@ public class Album {
         totalPages++;
     }
     public void removeDPages() { // deletes a double page
-        pages.remove(totalPages - 1);
-        totalPages--;
-        pages.remove(totalPages - 1);
-        totalPages--;
+        if (totalPages>=4) {
+            pages.remove(totalPages - 1);
+            totalPages--;
+            pages.remove(totalPages - 1);
+            totalPages--;
+        }
+        else {
+            System.out.println("IL ne reste pas assez de pages pour supprimer 2 pages.");
+        }
     }
 
+    public void save() {
+    }
+
+    public Album replace(int nbPages) {
+        save();
+        return new Album(nbPages);
+    }
 }

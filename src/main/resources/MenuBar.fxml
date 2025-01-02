@@ -4,37 +4,19 @@
 
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
-<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="album.controleur.MenuControleur">
-    <top>
-        <MenuBar prefHeight="400.0" prefWidth="600.0" >
-           <menus>
-              <Menu mnemonicParsing="false" text="Album">
-                <items>
-                  <MenuItem mnemonicParsing="false" onAction="#showPagesInputContainer" text="Nouveau" />
-                    <MenuItem mnemonicParsing="false" onAction="#save" text="Sauvegarde" />
-                    <MenuItem mnemonicParsing="false" onAction="#exit" text="Exit" />
-                </items>
-              </Menu>
-               <Menu mnemonicParsing="false" text="Outils">
-                   <items>
-                       <MenuItem mnemonicParsing="false" onAction="#name" text="Changer le nom de l'album" />
-                       <MenuItem mnemonicParsing="false" onAction="#vignettes" text="Mode vignettes" />
-                   </items>
-               </Menu>
-           </menus>
-        </MenuBar>
-    </top>
-    <center>
-        <!-- Conteneur pour la saisie, caché par défaut -->
-        <VBox fx:id="pagesInputContainer" visible="false" spacing="10" alignment="CENTER">
-            <Label text="Indiquez le nombre de pages du nouvel album (min 5)" />
-            <TextField fx:id="pagesInput" promptText="Nombre de pages du nouvel album" />
-            <Button text="Valider" onAction="#handlePagesValidation" />
-        </VBox>
-        <VBox fx:id="nameInputContainer" visible="false" spacing="10" alignment="CENTER">
-            <Label text="Indiquez le nouveau nom de l'album" />
-            <TextField fx:id="nameInput" promptText="Nom album" />
-            <Button text="Valider" onAction="#handleNameValidation" />
-        </VBox>
-    </center>
-</BorderPane>
+<?import javafx.scene.layout.StackPane?>
+
+<MenuBar xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="album.modele.MenuObservateur"
+         prefHeight="30.0" prefWidth="600.0" >
+
+    <Menu mnemonicParsing="false" text="Album">
+        <MenuItem mnemonicParsing="false" onAction="#showPagesInputContainer" text="Nouveau" accelerator="Ctrl+N"/>
+        <MenuItem mnemonicParsing="false" onAction="#save" text="Sauvegarde" accelerator="Ctrl+S"/>
+        <MenuItem mnemonicParsing="false" onAction="#exit" text="Quitter" accelerator="Ctrl+Q"/>
+    </Menu>
+    <Menu mnemonicParsing="false" text="Outils">
+        <MenuItem mnemonicParsing="false" onAction="#showNameInputContainer" text="Changer le nom de l'album"/>
+        <MenuItem mnemonicParsing="false" onAction="#vignettes" text="Mode vignettes"/>
+    </Menu>
+</MenuBar>
