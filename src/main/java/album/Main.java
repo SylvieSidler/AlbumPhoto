@@ -1,5 +1,6 @@
 package album;
 
+import album.modele.*;
 import javafx.application.Application;
 
 import javafx.fxml.FXMLLoader;
@@ -17,45 +18,43 @@ public class Main extends Application {
 
     @Override
     public void start(Stage primaryStage) throws IOException {
-        // recupérer les FXML
-        URL mainFXML = getClass().getResource("/Main.fxml");
-        if (mainFXML == null) {
-            System.err.println("Could not find : Main.fxml");
-            System.exit(1);
-        }
-        URL menuFXML = getClass().getResource("/MenuBar.fxml");
-        if (menuFXML == null) {
-            System.err.println("Could not find : MenuBar.fxml");
-            System.exit(1);
-        }
-        URL popUpFXML = getClass().getResource("/PopUp.fxml");
-        if (popUpFXML == null) {
-            System.err.println("Could not find : PopUp.fxml");
-            System.exit(1);
-        }
-        URL ajoutPhotosFXML = getClass().getResource("/AjoutPhotos.fxml");
-        if (ajoutPhotosFXML == null) {
-            System.err.println("Could not find : AjoutPhotos.fxml");
-            System.exit(1);
-        }
 
         // Parent root = new Parent() {};
-        BorderPane root = FXMLLoader.load(mainFXML); // <BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="album.controleur.MenuControleur">
+        BorderPane root = new BorderPane();
 
-        MenuBar menu = FXMLLoader.load(menuFXML);
-        StackPane popUp = FXMLLoader.load(popUpFXML);
-        VBox ajout_photo = FXMLLoader.load(ajoutPhotosFXML);
+        // loader les FXML
+        FXMLLoader menuLoader = new FXMLLoader(getClass().getResource("/MenuBar.fxml"));
+        FXMLLoader popUpLoader = new FXMLLoader(getClass().getResource("/PopUp.fxml"));
+        FXMLLoader ajoutPhotosLoader = new FXMLLoader(getClass().getResource("/AjoutPhotos.fxml"));
+        FXMLLoader albumLoader = new FXMLLoader(getClass().getResource("/Album.fxml"));
+        FXMLLoader navLoader = new FXMLLoader(getClass().getResource("/Navigation.fxml"));
 
-        HBox bottom = new HBox();
-        HBox center = new HBox();
+        MainObservateur mainObs = new MainObservateur();
+
+        MenuObserve menuObs = new MenuObserve(mainObs);
+        menuLoader.setController(menuObs);
+        PopUpObserve popUpObs = new PopUpObserve(mainObs);
+        popUpLoader.setController(popUpObs);
+        AjoutPhotosObserve ajoutPhotosObs = new AjoutPhotosObserve(mainObs);
+        ajoutPhotosLoader.setController(ajoutPhotosObs);
+        AlbumObserve albumObs = new AlbumObserve(mainObs);
+        albumLoader.setController(albumObs);
+        NavigationObserve navigationObs = new NavigationObserve(mainObs);
+        navLoader.setController(navigationObs);
+
+        MenuBar menu = menuLoader.load();
+        StackPane popUp = popUpLoader.load();
+        VBox ajout_photo = ajoutPhotosLoader.load();
+        HBox center = albumLoader.load();
+
+        VBox nav = new VBox(); // navLoader.load(navFXML);
 
         root.setTop(menu);
         root.setRight(ajout_photo);
+        root.setCenter(center);
+        //root.setBottom(nav);
 
-        // root.setBottom(bottom);
-        // root.setCenter(center);
-
-        Scene scene = new Scene(root, 800, 600);
+        Scene scene = new Scene(root, 1000, 600);
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Album Photo");

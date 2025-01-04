@@ -1,7 +1,8 @@
 package album.vues;
 
-public interface Observateur {
+import album.Album;
 
-    void reagir();
+public interface Observateur {
+    public void reagir();
 
 }

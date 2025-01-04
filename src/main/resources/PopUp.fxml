@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<StackPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="album.modele.PopUpObservateur">
+<StackPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" >
 
     <VBox fx:id="pagesInputContainer" alignment="CENTER" managed="false" spacing="10" visible="false">
         <Label text="Indiquez le nombre de pages du nouvel album (min 4)" />

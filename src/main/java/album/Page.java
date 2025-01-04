@@ -2,12 +2,12 @@ package album;
 
 public class Page {
     private String title;
-    private String urlImage;
+    private String imagePath; // file.getAbsolutePath()
 
 
     public Page() {
         this.title = "titre";
-        this.urlImage = "fireworks.png";
+        this.imagePath = "@images/fireworks.png";
     }
 
     public String getTitle() {
@@ -17,10 +17,10 @@ public class Page {
         this.title = title;
     }
     public String getUrl() {
-        return urlImage;
+        return imagePath;
     }
     public void setUrl(String url) {
-        this.urlImage = url;
+        this.imagePath = url;
     }
 
 }

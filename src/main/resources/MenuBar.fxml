@@ -6,9 +6,8 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.StackPane?>
 
-<MenuBar xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
-         fx:controller="album.modele.MenuObservateur"
-         prefHeight="30.0" prefWidth="600.0" >
+<MenuBar xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" prefHeight="30.0" prefWidth="600.0" >
+    <!-- fx:controller="album.modele.MenuObserve"-->
 
     <Menu mnemonicParsing="false" text="Album">
         <MenuItem mnemonicParsing="false" onAction="#showPagesInputContainer" text="Nouveau" accelerator="Ctrl+N"/>

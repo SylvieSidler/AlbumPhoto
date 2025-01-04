@@ -14,31 +14,32 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.util.Optional;
 
-public class MenuObservateur implements Observateur {
+public class MenuObserve implements Observateur {
+
     private boolean saved=false;
+    private final MainObservateur mainObs;
+
+    public MenuObserve(MainObservateur mainObs) {
+        this.mainObs = mainObs;
+    }
 
     //////////////////////////////////////////////////////////////////////
 
     @FXML
     public void save() {
         System.out.println("saving current album");
+        mainObs.getAlbum().save();
         saved=true;
-        // album.save();
     }
 
     @FXML
     public void exit() {
         if (!saved) {
-            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setTitle("L'album n'est pas sauvegardé");
-            alert.setContentText("Souhaitez-vous toujours quitter ? \nLes modifications non sauvegardées ne seront pas enregistrées.");
+            Alert alert = mainObs.showAlert("CONFIRMATION", "L'album n'est pas sauvegardé","Souhaitez-vous toujours quitter ? \nLes modifications non sauvegardées ne seront pas enregistrées.");
             Optional<ButtonType> result = alert.showAndWait();
-            if (result.isPresent() && result.get() == ButtonType.OK) {
-                Platform.exit();
-            }
-        } else {
-            Platform.exit();
+            if (result.isPresent() && result.get() == ButtonType.OK) { Platform.exit(); }
         }
+        else { Platform.exit(); }
     }
 
     private void showPopUp(String version) {
@@ -48,7 +49,7 @@ public class MenuObservateur implements Observateur {
             Parent popUpRoot = loader.load();
 
             // Obtenir le contrôleur de la PopUp pour passer des données si nécessaire
-            PopUpObservateur popUpController = loader.getController();
+            PopUpObserve popUpController = loader.getController();
 
             // Créer une nouvelle fenêtre pour la Pop-Up
             Stage popUpStage = new Stage();
@@ -61,7 +62,6 @@ public class MenuObservateur implements Observateur {
             } else if (version.equals("pages")) {
                 popUpController.showPagesInputContainer();
             }
-
             popUpStage.showAndWait();
         } catch (IOException e) {
             e.printStackTrace();
@@ -69,17 +69,17 @@ public class MenuObservateur implements Observateur {
     }
 
     @FXML
-    private void showNameInputContainer() {
+    public void showNameInputContainer() {
         showPopUp("name");
     }
 
     @FXML
-    protected void showPagesInputContainer() {
+    public void showPagesInputContainer() {
         showPopUp("pages");
     }
 
     @FXML
-    private void vignettes() {
+    public void vignettes() {
         System.out.println("mode vignettes activé");
     }
 
