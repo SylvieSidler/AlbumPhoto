@@ -70,14 +70,10 @@ public class Album {
     }
 
     public void addDPages(int numPage) { // adding a double page from specified page
-        Page page = new Page(); // page vide
-        if (numPage == totalPages-1) { //gauche de dernière DP
-            pages.add(numPage+1, page); // adds it at next left page
-            pages.add(numPage+1, page);
-        } else {
-            pages.add(numPage + 2, page); // adds it at next left page
-            pages.add(numPage + 2, page);
-        }
+        Page pageL = new Page(); // page vide
+        Page pageR = new Page(); // page vide
+        pages.add(numPage + 1, pageR); // adds it at next left page
+        pages.add(numPage + 1, pageL);
         totalPages += 2;
     }
 
