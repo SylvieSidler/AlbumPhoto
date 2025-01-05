@@ -4,39 +4,46 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<HBox prefHeight="500.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" >
-    <VBox spacing="10.0" prefWidth="325">
-        <Label fx:id="titleLeft" text="titre de la page gauche" textAlignment="CENTER">
-            <padding>
+<HBox prefHeight="500.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+
+    <VBox prefWidth="325" spacing="10.0" fx:id="leftPage">
+
+        <Text fx:id="titleLeft" strokeType="OUTSIDE" strokeWidth="0.0" text="titre de la page gauche">
+            <VBox.margin>
                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-            </padding>
-        </Label>
+            </VBox.margin>
+        </Text>
 
         <ImageView fx:id="imageLeft" fitHeight="225.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
-            <Image url="@images/fireworks.png" />
+            <Image url="@images/add.png" />
         </ImageView>
+
       <HBox.margin>
          <Insets />
       </HBox.margin>
       <padding>
          <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
       </padding>
+
     </VBox>
 
-    <VBox spacing="10.0" prefWidth="325">
-        <Label fx:id="titleRight" layoutX="10.0" layoutY="10.0" text="titre de la page droite">
-            <padding>
+    <VBox fx:id="rightPage" prefWidth="325" spacing="10.0">
+
+        <Text fx:id="titleRight" strokeType="OUTSIDE" strokeWidth="0.0" text="titre de la page droite">
+            <VBox.margin>
                 <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-            </padding>
-        </Label>
+            </VBox.margin>
+        </Text>
 
         <ImageView fx:id="imageRight" fitHeight="225.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true">
-            <Image url="@images/fireworks.png" />
+            <Image url="@images/add.png" />
         </ImageView>
       <padding>
          <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
       </padding>
+
     </VBox>
 
 </HBox>

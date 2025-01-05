@@ -1,12 +1,10 @@
 package album.modele;
 
-import album.Main;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 
 public class PopUpObserve implements album.vues.Observateur{
@@ -34,13 +32,12 @@ public class PopUpObserve implements album.vues.Observateur{
 
     @FXML
     public void handlePagesValidation() {
+        /// gere
         String input = pagesInput.getText();
         try {
-            // Conversion de l'entrée en nombre
             int number = Integer.parseInt(input);
             newAlbum(number);
         } catch (NumberFormatException e) {
-            // Afficher l'alerte si l'input n'est pas un nombre
             mainObs.showAlert("Erreur","Impossible de créer l'album", "Veuillez entrer un nombre valide : ≥ à 4 pages.");
         }
     }
@@ -57,6 +54,7 @@ public class PopUpObserve implements album.vues.Observateur{
         }
         mainObs.setNewAlbum(nbPages); // saves old album & creates new one
         System.out.println("new album created");
+        mainObs.notifierObservateurs();
     }
 
 
@@ -64,13 +62,14 @@ public class PopUpObserve implements album.vues.Observateur{
     public void handleNameValidation() {
         String input = nameInput.getText();
         try {
-            mainObs.getAlbum().setName(input);
+            mainObs.getAlbum().setTitle(input);
         } catch (NullPointerException e) {
             // Afficher l'alerte si l'input n'est pas un nombre
             mainObs.showAlert("Error", "Impossible de renommer l'album","Veuillez d'abord créer un album photo.");
         }
         nameInputContainer.setVisible(false);
         nameInputContainer.setManaged(false);
+        mainObs.notifierObservateurs();
         Stage stage = (Stage) validerName.getScene().getWindow();
         stage.close();
     }

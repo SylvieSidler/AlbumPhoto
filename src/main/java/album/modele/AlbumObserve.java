@@ -3,29 +3,93 @@ package album.modele;
 import album.Album;
 import album.vues.Observateur;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+import javafx.scene.text.Text;
+import javafx.scene.input.KeyCode;
+import javafx.scene.control.TextField;
 
 import java.io.File;
 import java.net.MalformedURLException;
 
 public class AlbumObserve implements Observateur {
 
-    private final MainObservateur mainObservateur;
+    private final MainObservateur mainObs;
     @FXML
-    private Label titleLeft;
+    private Text titleLeft;
     @FXML
-    private Label titleRight;
+    private Text titleRight;
     @FXML
     private ImageView imageRight;
     @FXML
     private ImageView imageLeft;
+    @FXML
+    private VBox leftPage;
+    @FXML
+    private VBox rightPage;
 
     public AlbumObserve(MainObservateur mainObs) {
-        mainObservateur = mainObs;
-        mainObservateur.ajouterObservateur(this);
+        this.mainObs = mainObs;
+        this.mainObs.ajouterObservateur(this);
+    }
+
+    public void initialize() {
+        titleLeft.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) { // Double-clic détecté
+                switchToTextFieldLeft();
+            }
+        });
+        titleRight.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) { // Double-clic détecté
+                switchToTextFieldRight();
+            }
+        });
+    }
+
+    private void switchToTextFieldLeft() {
+        // Créer un TextField avec le texte actuel
+        TextField textField = new TextField(titleLeft.getText());
+        // Ajouter le TextField au VBox
+        leftPage.getChildren().clear();
+        leftPage.getChildren().add(textField);
+        leftPage.getChildren().add(imageLeft);
+        // Gérer la validation (par exemple, appui sur Entrée)
+        textField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) { // Appui sur Entrée
+                mainObs.getAlbum().getCurrentLeftPage().setTitle(textField.getText());
+                leftPage.getChildren().clear();
+                leftPage.getChildren().add(titleLeft);
+                leftPage.getChildren().add(imageLeft);
+                mainObs.notifierObservateurs();
+            }
+        });
+        // Donner immédiatement le focus au TextField
+        textField.requestFocus();
+        mainObs.notifierObservateurs();
+    }
+
+    private void switchToTextFieldRight() {
+        // Créer un TextField avec le texte actuel
+        TextField textField = new TextField(titleRight.getText());
+        // Ajouter le TextField au VBox
+        rightPage.getChildren().clear();
+        rightPage.getChildren().add(textField);
+        rightPage.getChildren().add(imageRight);
+        // Gérer la validation (par exemple, appui sur Entrée)
+        textField.setOnKeyPressed(event -> {
+            if (event.getCode() == KeyCode.ENTER) { // Appui sur Entrée
+                mainObs.getAlbum().getCurrentRightPage().setTitle(textField.getText());
+                rightPage.getChildren().clear();
+                rightPage.getChildren().add(titleRight);
+                rightPage.getChildren().add(imageRight);
+                mainObs.notifierObservateurs();
+            }
+        });
+        // Donner immédiatement le focus au TextField
+        textField.requestFocus();
+        mainObs.notifierObservateurs();
     }
 
     public void setTitle(String title, String side) {
@@ -54,7 +118,7 @@ public class AlbumObserve implements Observateur {
     @Override
     public void reagir() {
         // récupérer l'état actuel de l'album
-        Album album = mainObservateur.getAlbum();
+        Album album = mainObs.getAlbum();
         String titleLeft = album.getPage(album.getCurrentPageNum()).getTitle();
         String titleRight = album.getPage(album.getCurrentPageNum()+1).getTitle();
         setTitle(titleLeft, "left");

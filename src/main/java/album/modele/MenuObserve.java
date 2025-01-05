@@ -18,9 +18,11 @@ public class MenuObserve implements Observateur {
 
     private boolean saved=false;
     private final MainObservateur mainObs;
+    private final PopUpObserve popUpController;
 
-    public MenuObserve(MainObservateur mainObs) {
+    public MenuObserve(MainObservateur mainObs, PopUpObserve popUpController) {
         this.mainObs = mainObs;
+        this.popUpController = popUpController;
     }
 
     //////////////////////////////////////////////////////////////////////
@@ -46,10 +48,8 @@ public class MenuObserve implements Observateur {
         try {
             // Charger le fichier FXML de la PopUp
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/PopUp.fxml"));
+            loader.setController(popUpController);
             Parent popUpRoot = loader.load();
-
-            // Obtenir le contrôleur de la PopUp pour passer des données si nécessaire
-            PopUpObserve popUpController = loader.getController();
 
             // Créer une nouvelle fenêtre pour la Pop-Up
             Stage popUpStage = new Stage();

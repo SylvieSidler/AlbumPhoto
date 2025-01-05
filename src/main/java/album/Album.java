@@ -3,14 +3,14 @@ package album;
 import java.util.ArrayList;
 
 public class Album {
-    private String name;
+    private String title;
     private int totalPages;
     private int currentPage; // page de gauche actuelle
     private final ArrayList<Page> pages;
 
     public Album(String name, int maxPages) {
-        this.name = name;
-        this.currentPage = 0;
+        this.title = name;
+        this.currentPage = 1;
         this.totalPages = maxPages;
         this.pages = new ArrayList<>();
         for (int i = 0; i < maxPages; i++) {
@@ -18,9 +18,9 @@ public class Album {
         }
     }
     public Album(int maxPages) {
-        this.name = "Nouvel Album";
+        this.title = "Nouvel Album";
         this.pages = new ArrayList<>();
-        this.currentPage = 0;
+        this.currentPage = 1;
         this.totalPages = maxPages;
         for (int i = 0; i < maxPages; i++) {
             pages.add(new Page());
@@ -28,11 +28,11 @@ public class Album {
     }
 
     // ALBUM NAME
-    public String getName() {
-        return name;
+    public String getTitle() {
+        return title;
     }
-    public void setName(String name) {
-        this.name = name;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     // CURRENT PAGE
@@ -50,6 +50,7 @@ public class Album {
     }
 
     // TOTAL PAGES
+    public ArrayList<Page> getPages() { return pages; }
     public int getTotalPages() {
         return totalPages;
     }
@@ -59,30 +60,43 @@ public class Album {
 
     // PAGES
     public Page getPage(int index) {
-        return pages.get(index);
+        return pages.get(index-1);
     }
     public Page getCurrentLeftPage() {
-        return pages.get(currentPage);
+        return pages.get(currentPage-1);
     }
     public Page getCurrentRightPage() {
-        return pages.get(currentPage+1);
+        return pages.get(currentPage);
     }
 
     public void addDPages(int numPage) { // adding a double page from specified page
         Page page = new Page(); // page vide
-        pages.add(numPage+2, page); // adds it at next left page
-        pages.add(numPage+2, page);
+        if (numPage == totalPages-1) { //gauche de dernière DP
+            pages.add(numPage+1, page); // adds it at next left page
+            pages.add(numPage+1, page);
+        } else {
+            pages.add(numPage + 2, page); // adds it at next left page
+            pages.add(numPage + 2, page);
+        }
         totalPages += 2;
     }
-    public void removeDPages(int numPage) { // deletes a double page
-        if (totalPages >= 4) { // only if there'll at least a DPage left
-            pages.remove(numPage);
-            pages.remove(numPage);
+
+    public void removeDPages() { // deletes a double page only if there'll at least a DPage left
+        System.out.println("avant : \n"+totalPages);
+        System.out.println(currentPage+"\naprès :");
+        if (totalPages >= 4 && currentPage +1 <= totalPages) { // it's not the last DP to remove
+            pages.remove(currentPage);
+            pages.remove(currentPage-1);
             totalPages -= 2;
-        }
-        else {
+            if (currentPage+1 == totalPages) { // it's the last DP
+                System.out.println("done ?!");
+                this.currentPage = currentPage-2;
+            }
+        } else {
             System.out.println("Il ne reste pas assez de pages pour supprimer la double page courante.");
         }
+        System.out.println(totalPages);
+        System.out.println(currentPage);
     }
 
     public void save() {

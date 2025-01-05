@@ -7,12 +7,10 @@ import javafx.scene.control.Alert;
 import java.util.ArrayList;
 
 public class MainObservateur {
-    private ArrayList<Observateur> obs = new ArrayList<>();
+    private final ArrayList<Observateur> obs = new ArrayList<>();
     private static Album album;
-    private static MainObservateur instance;
 
     public MainObservateur() {
-        instance = this;
         album = new Album(4);
     }
 
@@ -22,13 +20,6 @@ public class MainObservateur {
     public void setNewAlbum(int nbPages) {
         album.save();
         album = new Album(nbPages);
-    }
-
-    public static MainObservateur getInstance() {
-        if (instance == null) {
-            instance = new MainObservateur();
-        }
-        return instance;
     }
 
     public void ajouterObservateur(Observateur obs) {

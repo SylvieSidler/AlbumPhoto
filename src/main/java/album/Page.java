@@ -7,7 +7,7 @@ public class Page {
 
     public Page() {
         this.title = "titre";
-        this.imagePath = "@images/fireworks.png";
+        this.imagePath = "@images/add.png";
     }
 
     public String getTitle() {

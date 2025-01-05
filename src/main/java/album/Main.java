@@ -31,10 +31,12 @@ public class Main extends Application {
 
         MainObservateur mainObs = new MainObservateur();
 
-        MenuObserve menuObs = new MenuObserve(mainObs);
-        menuLoader.setController(menuObs);
         PopUpObserve popUpObs = new PopUpObserve(mainObs);
         popUpLoader.setController(popUpObs);
+
+        MenuObserve menuObs = new MenuObserve(mainObs, popUpObs);
+        menuLoader.setController(menuObs);
+
         AjoutPhotosObserve ajoutPhotosObs = new AjoutPhotosObserve(mainObs);
         ajoutPhotosLoader.setController(ajoutPhotosObs);
         AlbumObserve albumObs = new AlbumObserve(mainObs);
@@ -46,20 +48,21 @@ public class Main extends Application {
         StackPane popUp = popUpLoader.load();
         VBox ajout_photo = ajoutPhotosLoader.load();
         HBox center = albumLoader.load();
+        VBox nav = navLoader.load();
 
-        VBox nav = new VBox(); // navLoader.load(navFXML);
+        albumObs.initialize();
+        mainObs.notifierObservateurs();
 
         root.setTop(menu);
         root.setRight(ajout_photo);
         root.setCenter(center);
-        //root.setBottom(nav);
+        root.setBottom(nav);
 
         Scene scene = new Scene(root, 1000, 600);
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Album Photo");
         primaryStage.show();
-
     }
 
     public static void main(String[] args) {

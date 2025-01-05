@@ -41,7 +41,6 @@ public class AjoutPhotosObserve implements Observateur {
         if (selectedFiles != null) {
             for (File file : selectedFiles) {
                 addImageThumbnail(file);
-                System.out.println(file.getName());
             }
         }
     }
@@ -78,7 +77,7 @@ public class AjoutPhotosObserve implements Observateur {
             } else {
                 contextMenu.hide();
             }
-            System.out.println("Image cliquée : " + f.getName());
+            /// System.out.println("Image cliquée : " + f.getName());
         });
 
         galleryPane.getChildren().add(imageView); /// Ajouter la vignette au panneau
@@ -88,7 +87,7 @@ public class AjoutPhotosObserve implements Observateur {
     public void placePhotoOnPage(File file, String pageSide) {
         String urlImage = file.getAbsolutePath();
         Album album = mainObservateur.getAlbum();
-        System.out.println("Placer la photo \"" + file.getName() + "\" sur la page " + pageSide + " de l'album \"" + album.getName() +"\".");
+        System.out.println("Placer sur la page \"" + album.getCurrentPageNum() +"la photo \"" + file.getName() + "\" de l'album \"" + album.getTitle() +"\".");
         try {
             if (pageSide.equals("left")) {
                 album.getPage(album.getCurrentPageNum()).setUrl(file.getAbsolutePath());
