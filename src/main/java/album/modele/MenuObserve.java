@@ -29,9 +29,13 @@ public class MenuObserve implements Observateur {
 
     @FXML
     public void save() {
-        System.out.println("saving current album");
         mainObs.getAlbum().save();
         saved=true;
+    }
+
+    @FXML
+    public void load() {
+        showPopUp("load");
     }
 
     @FXML
@@ -57,10 +61,10 @@ public class MenuObserve implements Observateur {
             popUpStage.setTitle("Pop-Up");
             popUpStage.setScene(new Scene(popUpRoot));
 
-            if (version.equals("name")) {
-                popUpController.showNameInputContainer();
-            } else if (version.equals("pages")) {
-                popUpController.showPagesInputContainer();
+            switch (version) {
+                case "name" -> popUpController.showNameInputContainer();
+                case "pages" -> popUpController.showPagesInputContainer();
+                case "load" -> popUpController.showLoadInputContainer();
             }
             popUpStage.showAndWait();
         } catch (IOException e) {

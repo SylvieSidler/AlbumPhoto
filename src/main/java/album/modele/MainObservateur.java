@@ -17,9 +17,14 @@ public class MainObservateur {
     public Album getAlbum() {
         return album;
     }
-    public void setNewAlbum(int nbPages) {
+    public void setAlbum(int nbPages) {
         album.save();
         album = new Album(nbPages);
+    }
+
+    public void setNewAlbum(Album album) {
+        MainObservateur.album.save();
+        MainObservateur.album = album;
     }
 
     public void ajouterObservateur(Observateur obs) {

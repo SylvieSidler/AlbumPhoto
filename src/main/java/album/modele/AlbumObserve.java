@@ -117,6 +117,10 @@ public class AlbumObserve implements Observateur {
 
     @Override
     public void reagir() {
+        if (mainObs.getAlbum().getTotalPages() > mainObs.getAlbum().getPages().size()) {
+            System.out.println("Reagir");
+            mainObs.getAlbum().setTotalPages(mainObs.getAlbum().getPages().size());
+        }
         // récupérer l'état actuel de l'album
         Album album = mainObs.getAlbum();
         String titleLeft = album.getPage(album.getCurrentPageNum()).getTitle();

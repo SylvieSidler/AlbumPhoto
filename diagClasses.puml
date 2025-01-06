@@ -2,26 +2,75 @@
 
 package album {
     package modele {
-        class SujetObserve {
-            + void ajouterObservateur(Observateur obs)
-            + void notifierObservateurs()
+        class MainObservateur {
+            - {static} album: Album
+            - {static} instance: MainObservateur
+            + initialize() : void
+            + getAlbum() : Album
+            + setNewAlbum(nbPages: int) : void
+            + {static} getInstance() : MainObservateur
+            + ajouterObservateur(Observateur obs) : void
+            + notifierObservateurs() : void
+        }
+
+        class MenuObserve implements album.vues.Observateur {
+            - showPopUp(version: String) : void
+            - showNameInputContainer() : void
+            - showPagesInputContainer() : void
+            - vignettes() : void
+            - save() : void
+            - exit() : void
+            + reagir() : void
+        }
+
+        class PopUpObserve extends MainObservateur {
+            - pagesInputContainer: VBox
+            - nameInputContainer: VBox
+            - pagesInput: TextField
+            - nameInput: TextField
+            - validerPages: Button
+            - validerPages: Button
+            - handlePagesValidation() : void
+            - handleNameValidation() : void
+            - newAlbum(nbPages: int) : void
+            + showNameInputContainer() : void
+            + showPagesInputContainer() : void
+            - showAlert(title: String, message: String) : void
+        }
+
+        class AjoutPhotosObserve extends MainObservateur implements album.vues.Observateur {
+            - galleryPane: TilePane
+            - loadPhotos: Button
+            - addImages() : void
+            - addImageThumbnail(f: File) : void
+            - placePhotoOnPage(f: File, side: String) : void
+            + reagir() : void
+        }
+
+        class AlbumObserve extends MainObservateur implements album.vues.Observateur {
+            - titleLeft: Label
+            - titleRight: Label
+            - imageLeft: ImageView
+            - imageRight: ImageView
+            + setTitle(title: String, side: String) : void
+            + setImage(imageUrl: String, side; String) : void
+            + reagir() : void
+        }
+
+        class NavigationObserve extends MainObservateur implements album.vues.Observateur {
+
         }
     }
     package vues {
         interface Observateur {
-            + void reagir()
-        }
-    }
-
-    package controleur {
-        class MenuControleur {
-            + void newAlbum(int nbPages)
-            + void save()
+            + reagir() : void
         }
     }
 
 
-    modele.SujetObserve "1" -- "*" vues.Observateur
+    modele.MainObservateur "1" -- "*" vues.Observateur
+
+    Album "1"--"2..*" Page
 
 }
 

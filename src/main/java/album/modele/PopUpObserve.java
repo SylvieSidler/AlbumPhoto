@@ -1,5 +1,6 @@
 package album.modele;
 
+import album.Album;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -16,13 +17,19 @@ public class PopUpObserve implements album.vues.Observateur{
     @FXML
     private TextField pagesInput;
     @FXML
+    private Button validerPages;
+    @FXML
     private VBox nameInputContainer; // Conteneur pour le champ de saisie du nom d'album
     @FXML
     private TextField nameInput;
     @FXML
-    private Button validerPages;
-    @FXML
     private Button validerName;
+    @FXML
+    private VBox loadInputContainer; // Conteneur pour le champ de saisie du nom d'album
+    @FXML
+    private TextField loadInput;
+    @FXML
+    private Button validerLoad;
 
     //////////////////////////////////////////////////////////////////////
 
@@ -52,7 +59,7 @@ public class PopUpObserve implements album.vues.Observateur{
         } else {
             mainObs.showAlert("Warning","Impossible de créer l'album","Not enough pages to create a new album with "+nbPages+" pages");
         }
-        mainObs.setNewAlbum(nbPages); // saves old album & creates new one
+        mainObs.setAlbum(nbPages); // saves old album & creates new one
         System.out.println("new album created");
         mainObs.notifierObservateurs();
     }
@@ -90,6 +97,32 @@ public class PopUpObserve implements album.vues.Observateur{
         for (Node o : pagesInputContainer.getChildren() ) {
             o.setVisible(true);
         }
+    }
+
+    @FXML
+    public void showLoadInputContainer() {
+        loadInputContainer.setManaged(true);
+        loadInputContainer.setVisible(true);
+        for (Node o : loadInputContainer.getChildren() ) {
+            o.setVisible(true);
+        }
+    }
+
+    @FXML
+    public void handleLoadValidation() {
+        /// gere
+        String inpuTitle = loadInput.getText();
+        System.out.println("loading album : /"+ inpuTitle +".txt");
+        Album album = mainObs.getAlbum().load(inpuTitle);
+        if (album == null) {
+            mainObs.showAlert("Erreur","Impossible de charger l'album", "Veuillez vérifier le nom de l'album donné (casse, espace.s, ...).");
+        }
+        loadInputContainer.setVisible(false);
+        loadInputContainer.setManaged(false);
+        mainObs.setNewAlbum(album);
+        mainObs.notifierObservateurs();
+        Stage stage = (Stage) validerLoad.getScene().getWindow();
+        stage.close();
     }
 
     public void reagir() {}

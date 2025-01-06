@@ -1,4 +1,4 @@
-package album.controleur;
+package album.modele;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

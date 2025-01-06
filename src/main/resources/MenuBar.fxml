@@ -2,16 +2,13 @@
 
 <?import javafx.scene.control.*?>
 
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.StackPane?>
-
 <MenuBar xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" prefHeight="30.0" prefWidth="600.0" >
     <!-- fx:controller="album.modele.MenuObserve"-->
 
     <Menu mnemonicParsing="false" text="Album">
         <MenuItem mnemonicParsing="false" onAction="#showPagesInputContainer" text="Nouveau" accelerator="Ctrl+N"/>
-        <MenuItem mnemonicParsing="false" onAction="#save" text="Sauvegarde" accelerator="Ctrl+S"/>
+        <MenuItem mnemonicParsing="false" onAction="#save" text="Sauvegarder" accelerator="Ctrl+S"/>
+        <MenuItem mnemonicParsing="false" onAction="#load" text="Restaurer" accelerator="Ctrl+R"/>
         <MenuItem mnemonicParsing="false" onAction="#exit" text="Quitter" accelerator="Ctrl+Q"/>
     </Menu>
     <Menu mnemonicParsing="false" text="Outils">
